@@ -14,300 +14,106 @@
     <meta property="og:type" content="website">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="apple-touch-icon" href="/img/icon-180.png">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"></noscript>
+    <!-- Header / footer / thanh nút dùng chung CSS với trang chính -->
+    <link rel="stylesheet" href="/assets/site.css">
     <style>
-        :root {
-            --bg-color: #d8cfc3;
-            --shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-            --transition: 0.3s ease;
-            --radius: 8px;
-            --primary: #0068ff;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: var(--bg-color);
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            overflow: hidden;
-        }
+        :root { --fh: 'Playfair Display', Georgia, serif; --fb: 'Be Vietnam Pro', system-ui, sans-serif; }
 
         /* ===== SLIDER ===== */
+        .stage { position: relative; }
         .slider {
             display: flex;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
             scroll-behavior: smooth;
             -webkit-overflow-scrolling: touch;
-            height: calc(100dvh - 90px);
+            height: calc(100dvh - 56px - 76px - 26px);
             scrollbar-width: none;
             cursor: grab;
         }
-
-        .slider.dragging {
-            cursor: grabbing;
-            scroll-snap-type: none;
-        }
-
-        .slider::-webkit-scrollbar {
-            display: none;
-        }
-
+        .slider.dragging { cursor: grabbing; scroll-snap-type: none; }
+        .slider::-webkit-scrollbar { display: none; }
         .slide {
             min-width: 100%;
             display: flex;
             justify-content: center;
-            align-items: flex-start;
+            align-items: center;
             scroll-snap-align: start;
-            padding: 16px 20px;
-            transition: all var(--transition);
-            will-change: transform, opacity, filter;
+            padding: 12px 16px 6px;
             user-select: none;
         }
-
-        .slide.active {
-            z-index: 10;
-        }
-
-        .slide:nth-child(2n) {
-        }
-
-        @media (min-height: 800px) {
-            .slide {
-                align-items: center;
-            }
-        }
-
-        /* IMAGE */
         .img-wrap {
             width: 100%;
             max-width: 600px;
+            height: 100%;
             display: flex;
             justify-content: center;
+            align-items: center;
             overflow: hidden;
             border-radius: 16px;
-            position: relative;
         }
-
         .img-wrap img {
-            width: 100%;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
             height: auto;
-            max-height: calc(100dvh - 120px);
             object-fit: contain;
             border-radius: 16px;
-            box-shadow: var(--shadow);
+            box-shadow: 0 10px 28px -12px rgba(51, 36, 27, .45);
             transform-origin: center;
-            transition: transform 0.2s ease;
+            transition: transform .2s ease;
             will-change: transform;
             user-select: none;
             pointer-events: none;
         }
 
-        /* ===== ARROW BUTTONS FOR PC ===== */
+        /* ===== MŨI TÊN (PC) ===== */
         .arrow-btn {
-            position: fixed;
+            position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            width: 50px;
-            height: 50px;
-            background: rgba(0, 0, 0, 0.3);
-            border: none;
+            width: 48px;
+            height: 48px;
+            background: var(--card);
+            border: 1.5px solid var(--line);
             border-radius: 50%;
-            color: white;
-            font-size: 24px;
+            color: var(--red);
             cursor: pointer;
             display: none;
             align-items: center;
             justify-content: center;
-            transition: all 0.25s ease;
-            z-index: 999;
-            backdrop-filter: blur(10px);
+            transition: all .2s ease;
+            z-index: 5;
+            box-shadow: 0 6px 16px -8px rgba(51, 36, 27, .5);
         }
-
-        .arrow-btn:hover {
-            background: rgba(0, 0, 0, 0.5);
-            transform: translateY(-50%) scale(1.1);
-        }
-
-        .arrow-btn:active {
-            transform: translateY(-50%) scale(0.95);
-        }
-
-        .arrow-btn.left {
-            left: 50%;
-            margin-left: -320px;
-        }
-
-        .arrow-btn.right {
-            right: 50%;
-            margin-right: -320px;
-        }
-
-        @media (min-width: 768px) {
-            .arrow-btn {
-                display: flex;
-            }
-        }
-
-        /* ===== PROGRESS BAR ===== */
-        .progress-bar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), #FF6B9D);
-            width: 0%;
-            z-index: 100;
-            animation: progress 0.1s ease;
-        }
-
-        @keyframes progress {
-            0% { width: 0%; }
-        }
+        .arrow-btn:hover { border-color: var(--red); transform: translateY(-50%) scale(1.06); }
+        .arrow-btn svg { width: 20px; height: 20px; }
+        .arrow-btn.left { left: 50%; margin-left: -350px; }
+        .arrow-btn.right { right: 50%; margin-right: -350px; }
+        @media (min-width: 768px) { .arrow-btn { display: flex; } }
 
         /* ===== DOTS ===== */
-        .dots {
-            position: fixed;
-            bottom: 95px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 8px;
-            z-index: 1;
-        }
+        .dots { display: flex; justify-content: center; gap: 7px; height: 26px; align-items: center; }
+        .dot { width: 8px; height: 8px; border-radius: 99px; background: var(--line); cursor: pointer; transition: all .25s ease; }
+        .dot:hover { background: var(--muted); }
+        .dot.active { background: var(--red); width: 22px; }
 
-        .dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            background: rgba(0, 0, 0, 0.2);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .dot:hover {
-            background: rgba(0, 0, 0, 0.4);
-            transform: scale(1.1);
-        }
-
-        .dot.active {
-            background: #000;
-            width: 24px;
-            border-radius: 50%;
-        }
-
-        /* ===== BUTTON BAR ===== */
-        .btn-group {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            display: flex;
-            gap: 10px;
-            padding: 14px 12px;
-            background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.15) 50%);
-            backdrop-filter: blur(20px);
-            max-width: 600px;
-            margin: 0 auto;
-            border-radius: 16px 16px 0 0;
-            z-index: 2;
-        }
-
-        .btn {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: 14px 12px;
-            border-radius: 14px;
-            font-weight: 700;
-            font-size: 13px;
-            text-decoration: none;
-            color: white;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-            min-height: 58px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.25);
-            transform: translate(-50%, -50%);
-            transition: width 0.5s ease, height 0.5s ease;
-        }
-
-        .btn:active::before {
-            width: 120px;
-            height: 120px;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(0,0,0,0.16);
-        }
-
-        .btn:active {
-            transform: translateY(0);
-            opacity: 0.95;
-        }
-
-        .btn-icon {
-            font-size: 24px;
-            display: block;
-        }
-
-        .btn-text {
-            letter-spacing: -0.3px;
-        }
-
-        .zalo {
-            background: linear-gradient(135deg, #0068ff 0%, #0052cc 100%);
-        }
-
-        .zalo:hover {
-            box-shadow: 0 8px 20px rgba(0,104,255,0.3);
-        }
-
-        .wa {
-            background: linear-gradient(135deg, #25D366 0%, #1fa855 100%);
-        }
-
-        .wa:hover {
-            box-shadow: 0 8px 20px rgba(37,211,102,0.3);
-        }
-
-        .call {
-            background: linear-gradient(135deg, #555 0%, #333 100%);
-        }
-
-        .call:hover {
-            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-        }
+        footer { margin-top: 18px; }
     </style>
 </head>
 
 <body>
 
+    <div class="topbar"><div class="xlights" aria-hidden="true"><i></i><i></i></div><div class="wrap tb">
+        <a class="brand xmas" href="/" aria-label="Cơm Nhà Phan Thiết"><img class="logo-full" src="/img/logo-xmas.webp" alt="Cơm Nhà Phan Thiết" width="179" height="55"><span class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a>
+    </div></div>
+
+    <main class="stage">
     <div class="slider" id="slider">
-        <div class="progress-bar" id="progressBar"></div>
         <div class="slide">
             <div class="img-wrap"><img src="page-01.webp" alt="Menu 1"></div>
         </div>
@@ -349,37 +155,36 @@
         </div>
     </div>
 
-    <button class="arrow-btn left" id="prevBtn" aria-label="Previous slide">
-        <i class="fas fa-chevron-left"></i>
+    <button class="arrow-btn left" id="prevBtn" aria-label="Trang trước">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
     </button>
-    <button class="arrow-btn right" id="nextBtn" aria-label="Next slide">
-        <i class="fas fa-chevron-right"></i>
+    <button class="arrow-btn right" id="nextBtn" aria-label="Trang sau">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
     </button>
 
     <div class="dots" id="dots"></div>
+    </main>
 
-    <div class="btn-group">
-        <a class="btn zalo" href="https://zalo.me/0866461221" aria-label="Chat on Zalo">
-            <span class="btn-icon"><i class="fas fa-comments"></i></span>
-            <span class="btn-text">Zalo</span>
-        </a>
-        <a class="btn wa" href="https://wa.me/84866461221" aria-label="Chat on WhatsApp">
-            <span class="btn-icon"><i class="fab fa-whatsapp"></i></span>
-            <span class="btn-text">WhatsApp</span>
-        </a>
-        <a class="btn call" href="tel:+84866461221" aria-label="Call phone">
-            <span class="btn-icon"><i class="fas fa-phone"></i></span>
-            <span class="btn-text">Gọi</span>
-        </a>
-    </div>
+    <footer><div class="wrap">
+        <img class="flogo" src="/img/logo-stack.png" alt="Cơm Nhà Phan Thiết" width="180" height="128" loading="lazy">
+        <p class="ftag">Ăn là nhớ, nhớ là thương</p>
+        <p>F45 Tôn Thất Tùng, P. Phú Thủy, tỉnh Lâm Đồng · <a href="tel:+84866461221">0866 461 221</a></p>
+        <p><a href="/">Trang chủ</a> · <a href="/blog/">Blog ẩm thực Phan Thiết</a> · <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a></p>
+    </div></footer>
+
+    <nav class="bar">
+        <a class="b-call" href="tel:+84866461221"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>Gọi</span></a>
+        <a class="b-dir" href="https://www.google.com/maps/search/?api=1&amp;query=C%C6%A1m+Nh%C3%A0+Phan+Thi%E1%BA%BFt+F45+T%C3%B4n+Th%E1%BA%A5t+T%C3%B9ng" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Chỉ đường</span></a>
+        <a class="b-zalo" href="https://zalo.me/0866461221"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8l-4 4V6a2 2 0 0 1 2-2z"/></svg><span>Zalo</span></a>
+        <a class="b-wa" href="https://wa.me/84866461221"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span>WhatsApp</span></a>
+    </nav>
 
     <script>
         const slider = document.getElementById("slider");
         const slides = document.querySelectorAll(".slide");
-        const images = document.querySelectorAll("img");
+        const images = document.querySelectorAll(".slide img");
         const dotsContainer = document.getElementById("dots");
-        const progressBar = document.getElementById("progressBar");
-        const total = slides.length;
+                const total = slides.length;
 
         let scrollTimeout;
         let touchStartX = 0;
@@ -406,13 +211,8 @@
             dots.forEach(d => d.classList.remove("active"));
             if (dots[index]) dots[index].classList.add("active");
 
-            updateProgressBar(index);
         }
 
-        function updateProgressBar(index) {
-            const progress = ((index + 1) / total) * 100;
-            progressBar.style.width = progress + "%";
-        }
 
         function goToSlide(index) {
             const position = index * slider.clientWidth;
